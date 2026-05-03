@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme tokens ─────────────────────────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg:              #181C22;
+  --surface:         #1E2330;
+  --surface-raised:  #252D3D;
+  --border:          #2D3748;
+  --border-hover:    #3D4F64;
+  --text-primary:    #E8EEF5;
+  --text-secondary:  #9CAABB;
+  --text-muted:      #6B7A8D;
+  --accent:          #3FB950;
+  --accent-dim:      #1a4d25;
+}
+
+[data-theme="light"] {
+  --bg:              #F6F8FA;
+  --surface:         #FFFFFF;
+  --surface-raised:  #F0F2F4;
+  --border:          #D0D7DE;
+  --border-hover:    #B0B8C1;
+  --text-primary:    #1F2328;
+  --text-secondary:  #656D76;
+  --text-muted:      #9BA1A8;
+  --accent:          #1A7F37;
+  --accent-dim:      #dafbe1;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+}
+
+/* ─── Rainbow "fried" trademark ─────────────────────────────────────────────
+   Each letter spans the full hue spectrum, staggered so the word flows.
+   4s cycle, CSS-only, no repaints beyond color.
+────────────────────────────────────────────────────────────────────────────── */
+@keyframes hue-cycle {
+  0%   { color: #e07878; }
+  14%  { color: #e09a50; }
+  28%  { color: #c8b840; }
+  42%  { color: #5aab6a; }
+  56%  { color: #5a9fd4; }
+  70%  { color: #7b7ed4; }
+  85%  { color: #b07abf; }
+  100% { color: #e07878; }
+}
+
+.fried-rainbow span {
+  animation: hue-cycle 4s linear infinite;
+  display: inline-block;
+}
+.fried-rainbow span:nth-child(1) { animation-delay: 0s;    }
+.fried-rainbow span:nth-child(2) { animation-delay: -0.8s; }
+.fried-rainbow span:nth-child(3) { animation-delay: -1.6s; }
+.fried-rainbow span:nth-child(4) { animation-delay: -2.4s; }
+.fried-rainbow span:nth-child(5) { animation-delay: -3.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fried-rainbow span { animation: none; color: var(--accent); }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
